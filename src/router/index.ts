@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
-import databindingView from "../views/Data_Binding.vue";
-import homeView from "../views/Home.vue";
-import studentdashboardView from "../views/StudentDashboard.vue";
+import databindingView from "@/views/Data_Binding.vue";
+import homeView from "@/views/Home.vue";
+import studentdashboardView from "@/views/Student/StudentDashboard.vue";
 
 const router = createRouter({
   history: createWebHistory(),
