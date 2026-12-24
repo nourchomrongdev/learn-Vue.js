@@ -67,7 +67,9 @@ const emit = defineEmits<{
                     <template v-else-if="data.length > 0">
                         <tr v-for="student in data" :key="student[rowKey]" class="border-t hover:bg-gray-50">
                             <td v-for="column in columns" :key="column.key" class="p-4">
-                                {{ student[column.key] ?? '-' }}
+                                <slot :name="`cell-${column.key}`" :row="student"  :value="student[column.key]">
+                                    {{ student[column.key] ?? '-' }}
+                                </slot>
                             </td>
                         </tr>
                     </template>
