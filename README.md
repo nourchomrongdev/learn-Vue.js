@@ -52,3 +52,24 @@ declare module "*.vue" {
 }
 ```
 "# learn-Vue.js" 
+
+
+src/
+├── components/
+│   ├── layout/
+│   │   └── Header.vue
+│   │
+│   └── tasks/
+│       ├── TaskHeader.vue
+│       ├── AddTaskButton.vue
+│       ├── TaskFilter.vue
+│       ├── TaskItem.vue
+│       ├── TaskList.vue
+│       ├── PriorityBadge.vue
+│       └── TaskPagination.vue
+│
+├── pages/
+│   └── Dashboard.vue
+│
+└── types/
+    └── task.ts

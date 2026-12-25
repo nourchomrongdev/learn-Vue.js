@@ -50,8 +50,8 @@ async function fetchStudents() {
 
     } catch (err) {
 
-        error.value = 'Failed to fetch students'
-        console.error(err)
+        error.value = 'Failed to fetch students';
+        console.error(err);
 
     } finally {
         loading.value = false;
@@ -88,14 +88,14 @@ async function totalStudents() {
 async function ConfirmDeleteStudent() {
     const student = studentToDelete.value;
     if (!student) {
-        return
+        return;
     }
     try {
-        deleteLoading.value = true
-        await api.delete(`/students/delete/${student.id}`)
-        await fetchStudents()
-        isConfirmOpen.value = false
-        studentToDelete.value = null
+        deleteLoading.value = true;
+        await api.delete(`/students/delete/${student.id}`);
+        await fetchStudents();
+        isConfirmOpen.value = false;
+        studentToDelete.value = null;
     } catch (error) {
         console.log('Delete Student :', error)
     } finally {
@@ -137,9 +137,9 @@ onMounted(async () => {
             <CardComponent title="Courses Offered" :value="0" description="Number of courses available"
                 :icon="BookOpen" />
         </section>
-        <section>
+        <section class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mt-6">
             <InputComponent class="mt-4" placeholder="search student by code, name ...." @input="searchStudents(($event.target as HTMLInputElement).value)" />
-            <SelectComponent class="mt-4" v-model="selectedGender" :options="[
+            <SelectComponent class="mt-4 max-w-xs"  v-model="selectedGender" :options="[
                 { value: 'All' , label: 'All' },
                 { value: 'Male', label: 'Male' },
                 { value: 'Female', label: 'Female' }

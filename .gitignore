@@ -24,7 +24,11 @@ coverage
 *.sln
 *.sw?
 
+
 *.tsbuildinfo
+.env.development
+.env.production
+.env.test
 
 .eslintcache
 
