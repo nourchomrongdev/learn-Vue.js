@@ -30,8 +30,12 @@ const emit = defineEmits<{
                 </p>
             </div>
         </div>
-        <span class="rounded-full px-3 py-1 text-xs" :class="task.priority === 'High' ? 'bg-red-100 text-red-800': task.priority === 'Medium' ? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'">
-            {{ task.priority }}
-        </span>
+        <div class="ml-auto flex items-center gap-6">
+            <span class="shrink-0 rounded-full px-3 py-1 text-xs" :class="task.priority === 'High'? 'bg-red-100 text-red-800': task.priority === 'Medium'? 'bg-yellow-100 text-yellow-800' : 'bg-green-100 text-green-800'">
+                {{ task.priority }}
+            </span>
+
+            <slot name="actions"></slot>
+        </div>
     </section>
 </template>

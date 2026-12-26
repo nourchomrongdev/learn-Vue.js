@@ -29,7 +29,7 @@ interface Student {
 const students = ref<Student[]>([]);
 const totalStudentsCount = ref(0);
 const loading = ref(false);
-const error = ref<string | null>(null)
+const error = ref<string | null>(null);
 const studentInfo = ref<Student[]>([]);
 const columns = [
     { key: 'student_code', label: 'Student Code' },
@@ -97,7 +97,7 @@ async function ConfirmDeleteStudent() {
         isConfirmOpen.value = false;
         studentToDelete.value = null;
     } catch (error) {
-        console.log('Delete Student :', error)
+        console.log('Delete Student :', error);
     } finally {
         deleteLoading.value = false
     }
@@ -114,8 +114,8 @@ function handleAdd() {
 }
 
 function handleDelete(student: Student) {
-    studentToDelete.value = student
-    isConfirmOpen.value = true
+    studentToDelete.value = student;
+    isConfirmOpen.value = true;
 }
 onMounted(async () => {
     await fetchStudents();
